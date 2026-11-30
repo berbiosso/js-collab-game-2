@@ -39,7 +39,7 @@ function czyStan(s) {
  
     if (!pola.every(p => Object.hasOwn(s, p))) return false;
  
-    if (!Number.isInteger(s.pokoj) || s.pokoj < 1 || s.pokoj > 4) return false;
+    if (!Number.isInteger(s.pokoj) || s.pokoj < 1 || s.pokoj > 5) return false;
     if (!Number.isInteger(s.energia) || s.energia < 0 || s.energia > 10) return false;
  
     const booleany = [
@@ -170,6 +170,21 @@ function przejscie(stanPrzed, komenda) {
         nowy.zakonczona = true;
         nowy.wynik = "wygrana";
     }
+
+    else if (komenda.typ === "kasyno") {
+
+    if (stanPrzed.pokoj !== 5) {
+        return odmowa("Musisz być w kasynie.");
+    }
+
+    nowy.kasynoAktywne = true;
+    nowy.pierwszaKarta = Math.floor(Math.random() * 13) + 1;
+
+    return {
+        stan: nowy,
+        komunikat: "Kasyno uruchomione. Wpisz gra.kolor('czerwony') albo gra.kolor('czarny')"
+    };
+}
  
     else {
         return odmowa("Nieznana komenda.");
