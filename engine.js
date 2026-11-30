@@ -1,8 +1,9 @@
 const pokoje = [
     { id: 1, polaczenia: [2] },
-    { id: 2, polaczenia: [1, 3] },
+    { id: 2, polaczenia: [1, 3, 5] },
     { id: 3, polaczenia: [2, 4] },
-    { id: 4, polaczenia: [3] }
+    { id: 4, polaczenia: [3] },
+    { id: 5, polaczenia: [2] }
 ];
  
 function stanPoczatkowy() {
@@ -18,7 +19,9 @@ function stanPoczatkowy() {
         bezpiecznikZamontowany: false,
         zasilanie: false,
         zakonczona: false,
-        wynik: null
+        wynik: null,
+        kasynoAktywne: false,
+        pierwszaKarta: null,
     };
 }
  
@@ -31,7 +34,7 @@ function czyStan(s) {
         "pokoj", "energia", "karta", "latarka",
         "bezpiecznik", "kartaPobrana", "latarkaPobrana",
         "bezpiecznikPobrany", "bezpiecznikZamontowany",
-        "zasilanie", "zakonczona", "wynik"
+        "zasilanie", "zakonczona", "wynik","kasynoAktywne", "pierwszaKarta"
     ];
  
     if (!pola.every(p => Object.hasOwn(s, p))) return false;
@@ -43,12 +46,23 @@ function czyStan(s) {
         "karta", "latarka", "bezpiecznik",
         "kartaPobrana", "latarkaPobrana",
         "bezpiecznikPobrany", "bezpiecznikZamontowany",
-        "zasilanie", "zakonczona"
+        "zasilanie", "zakonczona", "kasynoAktywne"
     ];
  
     if (!booleany.every(p => typeof s[p] === "boolean")) return false;
  
     if (![null, "wygrana", "przegrana"].includes(s.wynik)) return false;
+
+    if (
+    s.pierwszaKarta !== null &&
+    (
+        !Number.isInteger(s.pierwszaKarta) ||
+        s.pierwszaKarta < 1 ||
+        s.pierwszaKarta > 13
+    )
+) {
+    return false;
+}
  
     if (s.karta && !s.kartaPobrana) return false;
     if (s.latarka && !s.latarkaPobrana) return false;
