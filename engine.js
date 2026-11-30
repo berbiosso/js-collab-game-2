@@ -196,8 +196,8 @@ else if (komenda.typ === "kasyno") {
     }
 
     if (stanPrzed.kasynoAktywne) {
-    return odmowa("Masz już aktywny zakład.");
-}
+        return odmowa("Masz już aktywny zakład.");
+    }
 
     if (
         !Number.isInteger(komenda.stawka) ||
@@ -212,7 +212,8 @@ else if (komenda.typ === "kasyno") {
 
     nowy.kasynoAktywne = true;
     nowy.stawka = komenda.stawka;
-    nowy.pierwszaKarta = Math.floor(Math.random() * 13) + 1;
+    
+    nowy.energia -= komenda.stawka;
 
     return {
         stan: nowy,
