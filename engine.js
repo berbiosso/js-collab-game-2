@@ -212,7 +212,7 @@ else if (komenda.typ === "kasyno") {
 
     nowy.kasynoAktywne = true;
     nowy.stawka = komenda.stawka;
-    
+
     nowy.energia -= komenda.stawka;
 
     return {
@@ -233,20 +233,12 @@ else if (komenda.typ === "kolor") {
     if (komenda.wybor !== wylosowanyKolor) {
 
         nowy.kasynoAktywne = false;
-        nowy.pierwszaKarta = null;
-
-        nowy.energia -= nowy.stawka;
         nowy.stawka = 0;
 
-        if (nowy.energia < 0) {
-            nowy.energia = 0;
-        }
-
-
         if (nowy.energia === 0) {
-    nowy.zakonczona = true;
-    nowy.wynik = "przegrana";
-}
+            nowy.zakonczona = true;
+            nowy.wynik = "przegrana";
+        }
 
         return {
             stan: nowy,
@@ -256,7 +248,7 @@ else if (komenda.typ === "kolor") {
 
     return {
         stan: nowy,
-        komunikat: "Trafiony kolor! Teraz zgadnij wyższa lub niższa."
+        komunikat: "Trafiony kolor! Teraz zgadnij wyzsza lub nizsza."
     };
 }
 
@@ -287,11 +279,10 @@ else if (komenda.typ === "wielkosc") {
     }
 
     nowy.kasynoAktywne = false;
-    nowy.pierwszaKarta = null;
 
     if (wygrana) {
 
-        nowy.energia += nowy.stawka * 3;
+        nowy.energia += nowy.stawka * 4;
 
         if (nowy.energia > 10) {
 
@@ -308,12 +299,6 @@ else if (komenda.typ === "wielkosc") {
             stan: nowy,
             komunikat: `Wygrałeś! Wylosowano ${liczba}.`
         };
-    }
-
-    nowy.energia -= nowy.stawka;
-
-    if (nowy.energia < 0) {
-        nowy.energia = 0;
     }
 
     if (nowy.energia === 0) {
