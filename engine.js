@@ -241,6 +241,12 @@ else if (komenda.typ === "kolor") {
             nowy.energia = 0;
         }
 
+
+        if (nowy.energia === 0) {
+    nowy.zakonczona = true;
+    nowy.wynik = "przegrana";
+}
+
         return {
             stan: nowy,
             komunikat: `Przegrałeś! Wylosowano kolor ${wylosowanyKolor}.`
@@ -259,21 +265,22 @@ else if (komenda.typ === "wielkosc") {
         return odmowa("Najpierw zgadnij kolor.");
     }
 
-    const drugaKarta =
-        Math.floor(Math.random() * 13) + 1;
+    const liczba = Math.floor(Math.random() * 12) + 2;
 
     let wygrana = false;
 
     if (
-        komenda.wybor === "wyzsza" &&
-        drugaKarta > stanPrzed.pierwszaKarta
+        komenda.wybor === "nizsza" &&
+        liczba >= 2 &&
+        liczba <= 7
     ) {
         wygrana = true;
     }
 
     if (
-        komenda.wybor === "nizsza" &&
-        drugaKarta < stanPrzed.pierwszaKarta
+        komenda.wybor === "wyzsza" &&
+        liczba >= 8 &&
+        liczba <= 13
     ) {
         wygrana = true;
     }
@@ -285,20 +292,20 @@ else if (komenda.typ === "wielkosc") {
 
         nowy.energia += nowy.stawka * 3;
 
-    if (nowy.energia > 10) {
+        if (nowy.energia > 10) {
 
-    const nadwyzka = nowy.energia - 10;
+            const nadwyzka = nowy.energia - 10;
 
-    nowy.monety += nadwyzka;
+            nowy.monety += nadwyzka;
 
-    nowy.energia = 10;
-    }
+            nowy.energia = 10;
+        }
 
-    nowy.stawka = 0;
+        nowy.stawka = 0;
 
         return {
             stan: nowy,
-            komunikat: `Wygrałeś! Wylosowano ${drugaKarta}.`
+            komunikat: `Wygrałeś! Wylosowano ${liczba}.`
         };
     }
 
@@ -308,11 +315,16 @@ else if (komenda.typ === "wielkosc") {
         nowy.energia = 0;
     }
 
+    if (nowy.energia === 0) {
+        nowy.zakonczona = true;
+        nowy.wynik = "przegrana";
+    }
+
     nowy.stawka = 0;
 
     return {
         stan: nowy,
-        komunikat: `Przegrałeś! Wylosowano ${drugaKarta}.`
+        komunikat: `Przegrałeś! Wylosowano ${liczba}.`
     };
 }
  
