@@ -55,7 +55,7 @@ function eksportuj() {
     });
 }
  
-function importuj(tekst) {
+function importuj(tekst=prompt("Wklej JSON z postep.json:")) {
     if (typeof tekst !== "string" || tekst.trim() === "") {
         console.log("Błędny tekst.");
         return false;
