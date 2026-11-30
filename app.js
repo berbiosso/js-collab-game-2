@@ -34,6 +34,27 @@ function napraw() {
 function wyjdz() {
     return wykonaj({ typ: "wyjdz" });
 }
+
+function kasyno(stawka) {
+    return wykonaj({
+        typ: "kasyno",
+        stawka
+    });
+}
+
+function kolor(wybor) {
+    return wykonaj({
+        typ: "kolor",
+        wybor
+    });
+}
+
+function wielkosc(wybor) {
+    return wykonaj({
+        typ: "wielkosc",
+        wybor
+    });
+}
  
 function status() {
     console.log(stan);
@@ -78,6 +99,7 @@ function importuj(tekst=prompt("Wklej JSON z postep.json:")) {
         stan = {
             pokoj: s.pokoj,
             energia: s.energia,
+            monety: s.monety,
             karta: s.karta,
             latarka: s.latarka,
             bezpiecznik: s.bezpiecznik,
@@ -87,7 +109,10 @@ function importuj(tekst=prompt("Wklej JSON z postep.json:")) {
             bezpiecznikZamontowany: s.bezpiecznikZamontowany,
             zasilanie: s.zasilanie,
             zakonczona: s.zakonczona,
-            wynik: s.wynik
+            wynik: s.wynik,
+            kasynoAktywne: s.kasynoAktywne,
+            pierwszaKarta: s.pierwszaKarta,
+            stawka: s.stawka
         };
  
         console.log("Zapis wczytany!");
@@ -120,6 +145,9 @@ window.gra = {
     wezBezpiecznik,
     napraw,
     wyjdz,
+    kasyno,
+    kolor,
+    wielkosc,
     status,
     reset,
     eksportuj,
